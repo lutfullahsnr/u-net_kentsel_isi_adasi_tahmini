@@ -1,0 +1,12 @@
+# CPU sürümü PyTorch (bulut dağıtımında ~2 GB'lık CUDA paketini indirmemek için).
+# Yerelde NVIDIA GPU ile eğitmek isterseniz: pip install torch --index-url https://download.pytorch.org/whl/cu128
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+streamlit>=1.40
+plotly>=5.20
+pillow>=10.0
+# Opsiyonel — gerçek GeoTIFF verisi bağlamak için (data/real_data.py):
+# rasterio>=1.3
