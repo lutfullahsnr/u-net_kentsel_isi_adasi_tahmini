@@ -38,35 +38,140 @@ PAGES = [PAGE_HOME, *CAT_PAGES, PAGE_RANDOM, PAGE_UPLOAD]
 st.set_page_config(page_title="Ankara Isı Adası · U-Net", page_icon="🌡️", layout="wide")
 st.markdown("""
 <style>
-.block-container {padding-top: 1.6rem; padding-bottom: 2rem;}
-.hero {background: linear-gradient(100deg, #7f1d1d 0%, #c2410c 55%, #f59e0b 100%);
-       border-radius: 16px; padding: 22px 28px; color: white; margin-bottom: 18px;}
-.hero h1 {color: white; font-size: 1.9rem; margin: 0 0 4px 0; padding: 0;}
-.hero p {color: #fff7ed; margin: 0; font-size: 1.02rem;}
-div[data-testid="stMetric"] {background: #ffffff; border: 1px solid #ececec; border-radius: 14px;
-       padding: 14px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.04);}
-div[data-testid="stMetricLabel"] p {color: #666666; font-size: .85rem;}
-.small {color:#666666; font-size: .88rem;}
-.loc {font-size: 1.08rem; color:#44403c; margin: -6px 0 6px 0;}
-.badge {display:inline-block; border-radius: 999px; padding: 3px 12px; font-size: .86rem; margin: 2px 0 10px 0;}
-.badge-ok {background:#dcfce7; color:#14532d; border:1px solid #86efac;}
-.badge-warn {background:#fef9c3; color:#713f12; border:1px solid #fde047;}
-.summary {background:#fff7ed; border:1px solid #fed7aa; border-left: 7px solid #c2410c; border-radius: 14px;
-          padding: 18px 24px; font-size: 1.22rem; line-height: 1.75; color:#191919; margin: 4px 0 14px 0;}
-.summary-h {font-weight: 800; font-size: 1.05rem; color:#9a3412; letter-spacing:.02em; margin-bottom: 2px;}
-.summary b.hot {color:#b2182b;} .summary b.cold {color:#2166ac;}
-.summary-sub {font-size: .98rem; color:#57534e;}
-.bigwin {background: linear-gradient(90deg, #dbeafe 0%, #dcfce7 100%); border: 1px solid #bfdbfe;
-         border-radius: 18px; padding: 20px 28px; text-align: center; margin: 6px 0 14px 0;}
-.bigwin-num {font-size: 2.9rem; font-weight: 800; color: #1e40af; line-height: 1.15;}
-.bigwin-sub {font-size: 1.12rem; color: #1f2937; margin-top: 8px;}
-.plist {background:#f8fafc; border:1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 12px;}
-.plist-h {font-weight: 700; margin: 6px 0 2px 0;}
-.plist-row {display:flex; justify-content:space-between; gap: 12px; line-height: 1.75; font-size: .98rem;}
-.plist-row span.t {white-space: nowrap; color:#666666; font-variant-numeric: tabular-nums;}
-.note {background:#f0fdf4; border:1px solid #bbf7d0; border-left: 6px solid #16a34a; border-radius: 12px;
-       padding: 10px 16px; font-size: 1.0rem; color:#14532d; margin: 0 0 12px 0;}
-.step {background:#f8fafc; border:1px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; margin-bottom: 8px;}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --bg:#F7F9FC; --card:#FFFFFF; --line:#E2E8F0; --ink:#0F172A; --ink2:#475569; --ink3:#64748B;
+  --hot:#EA580C; --hot-d:#C2410C; --hot-l:#FFF7ED; --cool:#059669; --cool-d:#047857; --cool-l:#ECFDF5;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.06); --r:12px;
+}
+html, body, [class*="css"], .stApp, .stMarkdown, button, input, textarea, select,
+[data-testid="stMetricValue"], [data-testid="stMetricLabel"] {font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;}
+.stApp {background: var(--bg);}
+[data-testid="stHeader"] {background: transparent;}
+[data-testid="stAppDeployButton"], [data-testid="stDecoration"] {display:none;}
+.block-container {padding-top: 1.4rem; padding-bottom: 2.5rem; max-width: 1640px;}
+h1, h2, h3, h4 {color: var(--ink); letter-spacing: -.015em;}
+h3 {font-weight: 700 !important; font-size: 1.35rem !important;}
+h4 {font-weight: 700 !important; font-size: 1.1rem !important;}
+[data-testid="stCaptionContainer"], .small {color: var(--ink3) !important; font-size: .9rem;}
+hr {border-color: var(--line) !important; margin: 14px 0 !important;}
+
+/* ---------- Hero ---------- */
+.hero {position: relative; overflow: hidden; border-radius: 18px; padding: 28px 34px 26px 34px; margin-bottom: 20px;
+       background: radial-gradient(circle at 88% 20%, rgba(234,88,12,.55) 0%, rgba(234,88,12,0) 42%),
+                   radial-gradient(circle at 70% 120%, rgba(5,150,105,.45) 0%, rgba(5,150,105,0) 45%),
+                   linear-gradient(115deg, #0F172A 0%, #1E293B 55%, #334155 100%);
+       box-shadow: 0 10px 30px rgba(15,23,42,.18); color: #fff;}
+.hero h1 {color:#fff !important; font-size: 2.15rem !important; font-weight: 800 !important; margin: 0 0 6px 0 !important;
+          padding: 0 !important; letter-spacing: -.02em; line-height: 1.2;}
+.hero p {color:#CBD5E1; margin: 0 0 14px 0; font-size: 1.08rem; max-width: 1100px;}
+.chips {display:flex; gap:8px; flex-wrap: wrap;}
+.chip {display:inline-flex; align-items:center; gap:6px; padding: 5px 12px; border-radius: 999px; font-size: .86rem;
+       font-weight: 600; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); color:#F1F5F9;}
+.chip.hot {background: rgba(234,88,12,.22); border-color: rgba(251,146,60,.55);}
+.chip.cool {background: rgba(5,150,105,.22); border-color: rgba(52,211,153,.5);}
+
+/* ---------- Sayfa başlığı (bölge sayfaları) ---------- */
+.page-head {background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+            padding: 18px 26px 14px 26px; margin-bottom: 14px; border-left: 6px solid var(--ink);}
+.page-head h2 {margin: 0 !important; padding: 0 !important; font-size: 2rem !important; font-weight: 800 !important;}
+.loc {font-size: 1.05rem; color: var(--ink2); margin: 4px 0 8px 0;}
+.loc b {color: var(--ink);}
+.badge {display:inline-block; border-radius: 999px; padding: 4px 13px; font-size: .86rem; font-weight: 600; margin: 2px 0 2px 0;}
+.badge-ok {background: var(--cool-l); color: var(--cool-d); border: 1px solid #A7F3D0;}
+.badge-warn {background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A;}
+
+/* ---------- Kartlar ---------- */
+div[data-testid="stMetric"] {background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+       padding: 16px 20px 14px 20px; box-shadow: var(--shadow); border-top: 4px solid var(--ink);}
+div[data-testid="stColumn"]:nth-child(5) div[data-testid="stMetric"] {border-top-color: var(--hot);}
+div[data-testid="stMetricLabel"] p {color: var(--ink3) !important; font-size: .86rem !important; font-weight: 600 !important;
+       text-transform: uppercase; letter-spacing: .04em;}
+div[data-testid="stMetricValue"] {color: var(--ink) !important; font-weight: 800 !important; font-size: 2.1rem !important;}
+div[data-testid="stPlotlyChart"] {background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+       box-shadow: var(--shadow); padding: 10px 10px 4px 10px;}
+div[data-testid="stExpander"] details {background: var(--card); border: 1px solid var(--line) !important;
+       border-radius: var(--r) !important; box-shadow: var(--shadow);}
+div[data-testid="stExpander"] summary p {font-weight: 600; color: var(--ink);}
+div[data-testid="stAlert"] {border-radius: var(--r);}
+.stMarkdown table {border-collapse: separate !important; border-spacing: 0; width: 100%; background: var(--card);
+       border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow);}
+.stMarkdown th {background: #F1F5F9 !important; color: var(--ink2) !important; font-weight: 700 !important;
+       font-size: .88rem; border: none !important; border-bottom: 1px solid var(--line) !important;}
+.stMarkdown td {border: none !important; border-bottom: 1px solid #F1F5F9 !important; font-variant-numeric: tabular-nums;}
+.stMarkdown tr:last-child td {border-bottom: none !important;}
+
+.summary {background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--hot); border-radius: var(--r);
+          box-shadow: var(--shadow); padding: 18px 26px; font-size: 1.2rem; line-height: 1.75; color: var(--ink); margin: 10px 0 14px 0;}
+.summary-h {font-weight: 800; font-size: .92rem; color: var(--hot-d); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px;}
+.summary b.hot {color:#B2182B;} .summary b.cold {color:#2166AC;}
+.summary-sub {font-size: .98rem; color: var(--ink2);}
+.note {background: var(--cool-l); border: 1px solid #A7F3D0; border-left: 6px solid var(--cool); border-radius: var(--r);
+       padding: 12px 18px; font-size: 1rem; color: #064E3B; margin: 0 0 14px 0;}
+.step {background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 11px 16px; margin-bottom: 8px;
+       box-shadow: 0 1px 2px rgba(15,23,42,.04); color: var(--ink2);}
+.step b {color: var(--ink);}
+.plist {background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow);
+        padding: 12px 18px; margin-bottom: 14px;}
+.plist-h {font-weight: 700; margin: 8px 0 2px 0; color: var(--ink); font-size: .95rem;}
+.plist-row {display:flex; justify-content:space-between; gap: 12px; line-height: 1.8; font-size: .98rem; color: var(--ink2);
+            border-bottom: 1px dashed #EEF2F7;}
+.plist-row span.t {white-space: nowrap; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums;}
+
+/* ---------- Simülasyon vurgusu ---------- */
+.bigwin {background: linear-gradient(115deg, #064E3B 0%, #047857 55%, #059669 100%); border-radius: 16px;
+         padding: 22px 30px 20px 30px; text-align: center; margin: 8px 0 16px 0; box-shadow: 0 10px 28px rgba(5,150,105,.25);}
+.bigwin-num {font-size: 3.1rem; font-weight: 800; color: #FFFFFF; line-height: 1.15; letter-spacing: -.02em;}
+.bigwin-sub {display:flex; flex-wrap: wrap; justify-content:center; gap: 8px; margin-top: 12px;}
+.bigwin-sub span {background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); color: #ECFDF5;
+         padding: 5px 14px; border-radius: 999px; font-size: 1.02rem;}
+.bigwin-sub b {color: #FFFFFF;}
+.ba {display:flex; align-items:center; gap: 12px; margin: 4px 0 8px 2px;}
+.ba-tag {font-weight: 800; font-size: 1.15rem; letter-spacing: .08em; padding: 6px 16px; border-radius: 10px; color:#fff;}
+.ba-tag.before {background: var(--hot);} .ba-tag.after {background: var(--cool);}
+.ba-val {font-size: 1.6rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums;}
+.ba-lbl {font-size: 1rem; color: var(--ink3); font-weight: 500;}
+
+/* ---------- Sekmeler (hap) ---------- */
+div:has(> [role="tablist"]) {border-bottom: none !important; box-shadow: none !important;}
+[role="tablist"] {gap: 6px; background: #E9EEF5; padding: 5px; border-radius: 999px; width: fit-content !important;
+       margin-bottom: 10px; border: none !important;}
+[data-testid="stTab"] {border-radius: 999px !important; padding: 9px 22px !important; height: auto !important;
+       background: transparent; border: none !important; transition: background .12s ease;}
+[data-testid="stTab"]:hover {background: rgba(255,255,255,.6);}
+[data-testid="stTab"] p {font-size: 1.04rem !important; font-weight: 600 !important; color: var(--ink2) !important;}
+[data-testid="stTab"][aria-selected="true"] {background: var(--card) !important; box-shadow: 0 1px 5px rgba(15,23,42,.14);}
+[data-testid="stTab"][aria-selected="true"] p {color: var(--ink) !important;}
+.react-aria-SelectionIndicator {display: none !important;}
+
+/* ---------- Butonlar ---------- */
+.stButton > button, .stDownloadButton > button {border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+       color: var(--ink); font-weight: 600; padding: .55rem 1rem; box-shadow: 0 1px 2px rgba(15,23,42,.05);
+       transition: all .15s ease;}
+.stButton > button:hover, .stDownloadButton > button:hover {border-color: var(--hot); color: var(--hot-d);
+       box-shadow: 0 6px 16px rgba(234,88,12,.18); transform: translateY(-1px);}
+[data-testid="stSidebar"] .stButton > button {background: var(--ink); color: #fff; border-color: var(--ink);}
+[data-testid="stSidebar"] .stButton > button:hover {background: var(--hot); border-color: var(--hot); color: #fff;}
+[data-testid="stSidebar"] .stButton > button p {color: inherit;}
+
+/* ---------- Kenar çubuğu ---------- */
+section[data-testid="stSidebar"] {background: #FFFFFF; border-right: 1px solid var(--line);}
+.brand {display:flex; align-items:center; gap: 10px; margin: 2px 0 14px 0;}
+.brand-logo {width: 38px; height: 38px; border-radius: 10px; display:flex; align-items:center; justify-content:center;
+       font-size: 1.25rem; background: linear-gradient(135deg, #0F172A, #EA580C);}
+.brand-t {font-weight: 800; font-size: 1.12rem; color: var(--ink); line-height: 1.1;}
+.brand-s {font-size: .8rem; color: var(--ink3);}
+.side-h {font-size: .74rem; font-weight: 700; color: var(--ink3); text-transform: uppercase; letter-spacing: .08em; margin: 4px 0 6px 2px;}
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] {gap: 3px !important; width: 100%;}
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] > div {width: 100%;}
+[data-testid="stSidebar"] [data-testid="stRadioOption"] {width: 100%; margin: 0; padding: 8px 12px; border-radius: 10px;
+       border: 1px solid transparent; transition: background .12s ease; cursor: pointer;}
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:hover {background: #F1F5F9;}
+[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"] {background: var(--hot-l); border-color: #FED7AA;
+       box-shadow: inset 4px 0 0 var(--hot);}
+[data-testid="stSidebar"] [data-testid="stRadioOption"] p {font-size: .98rem; color: var(--ink2);}
+[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"] p {color: var(--hot-d); font-weight: 700;}
+[data-testid="stSidebar"] [data-testid="stRadioOption"] > div > div:first-child {display: none;}
 </style>""", unsafe_allow_html=True)
 
 
@@ -261,14 +366,16 @@ def simulation_view(x, pred, geo, key):
     st.markdown(
         f"""<div class="bigwin">
         <div class="bigwin-num">🌳 Ortalama {minus(mean_drop)} °C serinleme</div>
-        <div class="bigwin-sub">Yeşil alan <b>+%{budget * 100:.0f}</b> &nbsp;·&nbsp;
-        en sıcak nokta <b>{h0:.1f} → {h1:.1f} °C</b> &nbsp;·&nbsp;
-        maksimum sıcak nokta düşüşü <b>{minus(max_drop)} °C</b> &nbsp;·&nbsp;
-        ısı adası alanı <b>%{area0:.0f} → %{area1:.0f}</b></div></div>""", unsafe_allow_html=True)
+        <div class="bigwin-sub"><span>Yeşil alan <b>+%{budget * 100:.0f}</b></span>
+        <span>En sıcak nokta <b>{h0:.1f} → {h1:.1f} °C</b></span>
+        <span>Maks. sıcak nokta düşüşü <b>{minus(max_drop)} °C</b></span>
+        <span>Isı adası alanı <b>%{area0:.0f} → %{area1:.0f}</b></span></div></div>""", unsafe_allow_html=True)
 
     g = st.columns(2, gap="medium")
-    show(heat_figure(pred, x[0], geo, VMIN, VMAX, MID, f"⏪ ÖNCE · ortalama {pred.mean():.1f} °C", height=680), g[0])
-    show(heat_figure(new, x[0], geo, VMIN, VMAX, MID, f"⏩ SONRA · ortalama {new.mean():.1f} °C", height=680), g[1])
+    for col, tag, cls, val, lst in [(g[0], "ÖNCE", "before", pred.mean(), pred), (g[1], "SONRA", "after", new.mean(), new)]:
+        col.markdown(f"<div class='ba'><span class='ba-tag {cls}'>{tag}</span><span class='ba-lbl'>ortalama</span>"
+                     f"<span class='ba-val'>{val:.1f} °C</span></div>", unsafe_allow_html=True)
+        show(heat_figure(lst, x[0], geo, VMIN, VMAX, MID, "", height=640), col)
     st.caption("Her iki harita aynı renk ölçeğini kullanır. Değiştirilen girdi U-Net'e canlı olarak yeniden "
                "verildi. Maksimum düşüş: tek bir 30×30 m pikseldeki en büyük soğuma.")
 
@@ -285,10 +392,12 @@ def simulation_view(x, pred, geo, key):
                              marker=dict(size=16, color=BLUE, line=dict(color="white", width=3))))
     fig.add_annotation(x=budget * 100, y=mean_drop, text=f"<b>{minus(mean_drop, 2)} °C</b>", ax=0, ay=-34,
                        font=dict(size=15, color="#191919"), bgcolor="white", bordercolor=BLUE, arrowcolor=BLUE)
-    fig.update_layout(height=340, margin=dict(l=10, r=10, t=50, b=10), hovermode="x unified", plot_bgcolor="white",
+    fig.update_layout(height=360, margin=dict(l=10, r=24, t=78, b=10), hovermode="x unified", plot_bgcolor="white", paper_bgcolor="white",
+                      font=dict(family="Inter, system-ui, Segoe UI, sans-serif", color="#0F172A"),
                       title=dict(text="Ne kadar yeşil, o kadar serin: yeşil alan artışına göre soğuma (°C)",
                                  font=dict(size=16), x=0.01),
-                      legend=dict(orientation="h", y=1.0, x=1, xanchor="right", yanchor="bottom", font=dict(size=13)),
+                      legend=dict(orientation="h", y=1.02, x=0, xanchor="left", yanchor="bottom", font=dict(size=13),
+                                  bgcolor="rgba(0,0,0,0)"),
                       xaxis=dict(title="Yeşil alan artışı (%)", gridcolor="#f0f0f0", tickfont=dict(size=13)),
                       yaxis=dict(title="Serinleme (°C)", gridcolor="#f0f0f0", rangemode="tozero", tickfont=dict(size=13)))
     show(fig)
@@ -310,8 +419,8 @@ def simulation_view(x, pred, geo, key):
 
 
 def region_page(title, location, badge_html, x, y, geo, sat_fig, key, note=""):
-    st.markdown(f"## 📍 {title}")
-    st.markdown(f"<div class='loc'>{location}</div>{badge_html}", unsafe_allow_html=True)
+    st.markdown(f"<div class='page-head'><h2>📍 {title}</h2><div class='loc'>{location}</div>{badge_html}</div>",
+                unsafe_allow_html=True)
     pred, _ = run(x)
     t1, t2 = st.tabs(["🔍 Bölge Analizi", "🌳 Yeşil Alan Simülasyonu"])
     with t1:
@@ -333,7 +442,9 @@ def scene_picker():
 # Kenar çubuğu
 # --------------------------------------------------------------------------- #
 with st.sidebar:
-    st.markdown("## 🌡️ Ankara Isı Adası")
+    st.markdown("<div class='brand'><div class='brand-logo'>🌡️</div><div><div class='brand-t'>Ankara Isı Adası</div>"
+                "<div class='brand-s'>U-Net · uydu tabanlı LST tahmini</div></div></div>"
+                "<div class='side-h'>Sayfalar</div>", unsafe_allow_html=True)
     page = st.radio("Sayfa", PAGES, index=0, key="page", label_visibility="collapsed")
 
 
@@ -341,9 +452,11 @@ with st.sidebar:
 # 🏠 Ana Sayfa
 # --------------------------------------------------------------------------- #
 def home_page():
-    st.markdown("""<div class="hero"><h1>🌡️ U-Net ile Ankara Kentsel Isı Adası Tahmini</h1>
-    <p>Uydu görüntülerinden (NDVI · NDBI · Albedo) yüzey sıcaklığı haritası üreten derin öğrenme modeli ve
-    "yeşil alan artarsa şehir kaç derece serinler?" sorusuna canlı cevap veren simülasyon.</p></div>""",
+    st.markdown("""<div class="hero"><h1>U-Net ile Ankara Kentsel Isı Adası Tahmini</h1>
+    <p>Uydu indekslerinden (NDVI · NDBI · Albedo) yüzey sıcaklığını tahmin eden ve yeşil alanın kenti kaç derece
+    serinleteceğini canlı hesaplayan derin öğrenme modeli.</p>
+    <div class="chips"><span class="chip">📍 Ankara</span><span class="chip hot">🧠 U-Net</span>
+    <span class="chip cool">🛰️ Landsat-8 · 30 m</span><span class="chip">🎓 BSM411</span></div></div>""",
                 unsafe_allow_html=True)
     k = st.columns(5)
     k[0].metric("Ortalama hata (MAE)", f"{M['MAE']:.2f} °C", help="Ortalama mutlak hata — test bölgeleri, tüm pikseller")
@@ -421,7 +534,7 @@ def category_page(cat):
     places = [p for p in D["places"].values() if p["category"] == cat]
     with st.sidebar:
         st.divider()
-        st.markdown(f"**{AP.CATEGORIES[cat]} — yer seçin**")
+        st.markdown(f"<div class='side-h'>{AP.CATEGORIES[cat]} — yer seçin</div>", unsafe_allow_html=True)
         name = st.radio("Yer", [p["name"] for p in places], key=f"place_{cat}", label_visibility="collapsed")
         scene = scene_picker()
     p = next(q for q in places if q["name"] == name)
@@ -517,9 +630,9 @@ def parse_upload(up):
 
 
 def upload_page():
-    st.markdown("## 📤 Kendi Yamanı Test Et")
-    st.markdown("<div class='loc'>Kendi uydu yamanı yükle; hazır Ankara bölgelerindeki gibi "
-                "<b>Bölge Analizi</b> ve <b>Yeşil Alan Simülasyonu</b> çalışır.</div>", unsafe_allow_html=True)
+    st.markdown("<div class='page-head'><h2>📤 Kendi Yamanı Test Et</h2><div class='loc'>Kendi uydu yamanı yükle; "
+                "hazır Ankara bölgelerindeki gibi <b>Bölge Analizi</b> ve <b>Yeşil Alan Simülasyonu</b> çalışır.</div>"
+                "</div>", unsafe_allow_html=True)
     c = st.columns([3, 2])
     up = c[0].file_uploader("`.npy` (3×H×W veya H×W×3: NDVI, NDBI, Albedo; 4. kanal varsa gerçek LST °C) ya da "
                             "`.png/.jpg` uydu görüntüsü", type=["npy", "png", "jpg", "jpeg"], key="uploader")

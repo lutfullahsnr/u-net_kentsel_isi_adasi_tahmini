@@ -20,7 +20,7 @@ from data import ankara_places as AP
 from data import generate_ankara_data as G
 
 UP = 4                                   # uydu görünümü süper örnekleme (30 m -> 7.5 m)
-HOT_C, COLD_C, INK = "#b2182b", "#2166ac", "#191919"
+HOT_C, COLD_C, INK = "#b2182b", "#2166ac", "#0F172A"
 # Serin (mavi) -> Ankara ortalaması (nötr gri) -> Sıcak (kırmızı)
 HEAT_SCALE = [[0.0, "#2166ac"], [0.25, "#92c5de"], [0.5, "#f0f0f0"], [0.75, "#f4a582"], [1.0, "#b2182b"]]
 CAT_STYLE = {"dense": ("square", "Yoğun Yapılaşma"), "green": ("circle", "Yeşil Alan"),
@@ -152,10 +152,11 @@ def satellite_rgb(x: np.ndarray, origin=None, seed: int = 0) -> np.ndarray:
 # --------------------------------------------------------------------------- #
 def _base(fig, H, W, height, title, bottom=4):
     fig.update_layout(
-        height=height, margin=dict(l=0, r=0, t=44 if title else 4, b=bottom),
+        height=height, margin=dict(l=10, r=26, t=44 if title else 4, b=bottom),   # sağ pay: web fontu ölçüm farkı
         title=dict(text=title, font=dict(size=18, color=INK), x=0.01, y=0.985) if title else None,
         plot_bgcolor="white", paper_bgcolor="white", showlegend=False, dragmode=False,
-        hoverlabel=dict(font_size=14))
+        font=dict(family="Inter, system-ui, Segoe UI, sans-serif", color=INK),
+        hoverlabel=dict(font_size=14, font_family="Inter, system-ui, sans-serif"))
     fig.update_xaxes(visible=False, range=[-0.5, W - 0.5], constrain="domain")
     fig.update_yaxes(visible=False, range=[H - 0.5, -0.5], scaleanchor="x", constrain="domain")
     return fig
@@ -342,8 +343,8 @@ def satellite_figure(x, geo=None, title="", height=600, seed=0, legend=True, rgb
 
 
 def _colorbar_annotations(fig, vmin, vmax):
-    for xp, anchor, text, col in [(0.0, "left", f"❄ Serin ({vmin:.0f} °C)", COLD_C),
-                                  (1.0, "right", f"Sıcak ({vmax:.0f} °C) 🔥", HOT_C)]:
+    for xp, anchor, text, col in [(0.0, "left", f"Serin ({vmin:.0f} °C)", COLD_C),
+                                  (1.0, "right", f"Sıcak ({vmax:.0f} °C)", HOT_C)]:
         fig.add_annotation(x=xp, xref="paper", xanchor=anchor, y=0, yref="paper", yanchor="top",
                            yshift=-50, text=f"<b>{text}</b>", showarrow=False, font=dict(size=16, color=col))
 
